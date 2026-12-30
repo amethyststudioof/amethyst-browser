@@ -3,7 +3,25 @@
 Тёмно-фиолетовый браузер в стиле Zen Browser, полностью на русском языке.
 Сделан на Electron 33 + чистый JavaScript/CSS, вдохновлён пиксельным логотипом-кристаллом аметиста.
 
-## Готовые сборки
+## Скачать готовые сборки
+
+Репозиторий: https://github.com/amethyststudioof/amethyst-browser
+
+Готовые сборки для Windows и Linux опубликованы в разделе **Releases**:
+https://github.com/amethyststudioof/amethyst-browser/releases/tag/v1.0.0
+
+| Файл в релизе | Платформа |
+|---|---|
+| `Amethyst-1.0.0-win-x64-setup.exe` | Windows 10/11 x64 — установщик |
+| `Amethyst-1.0.0-win-x64-portable.exe` | Windows 10/11 x64 — портативная версия |
+| `Amethyst-1.0.0-linux-x86_64.AppImage` | Linux x64 — один исполняемый файл |
+| `Amethyst-1.0.0-linux-x64.tar.gz` | Linux x64 — архив |
+| `SHA256SUMS.txt` | контрольные суммы SHA-256 |
+
+> В релизе Windows-файлы названы латиницей (`Amethyst-…`); при локальной сборке
+> electron-builder даёт им имя `Аметист-…` — это те же самые сборки.
+
+## Локальные сборки
 
 Папка `dist/`:
 
