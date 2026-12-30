@@ -1,0 +1,100 @@
+{
+  "name": "amethyst-browser",
+  "productName": "Аметист",
+  "version": "1.0.0",
+  "description": "Аметист — тёмный фиолетовый браузер в стиле Zen с полной кастомизацией",
+  "main": "main.js",
+  "author": "Amethyst",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron . --no-sandbox",
+    "start:gpu": "electron .",
+    "postinstall": "node scripts/patch-electron-builder.js",
+    "build:linux": "electron-builder --linux",
+    "build:win": "node scripts/patch-electron-builder.js && electron-builder --win",
+    "build:all": "node scripts/patch-electron-builder.js && electron-builder --linux --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "ru.amethyst.browser",
+    "productName": "Аметист",
+    "copyright": "© 2026 Аметист",
+    "asar": true,
+    "compression": "normal",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "toolsets": {
+      "wine": "1.0.1"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json",
+      "!**/*.map",
+      "!**/.DS_Store"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Аметист-${version}-win-x64-portable.${ext}",
+      "requestExecutionLevel": "user"
+    },
+    "nsis": {
+      "artifactName": "Аметист-${version}-win-x64-setup.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Аметист",
+      "uninstallDisplayName": "Аметист",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "linux": {
+      "icon": "build/icons",
+      "executableName": "amethyst",
+      "category": "Network",
+      "synopsis": "Тёмно-фиолетовый браузер с вертикальными вкладками",
+      "description": "Аметист — браузер в стиле Zen: вертикальные вкладки, рабочие пространства, разделённый экран, темы и полная кастомизация.",
+      "maintainer": "Amethyst <amethyst@localhost>",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Amethyst-${version}-linux-${arch}.${ext}"
+    }
+  }
+}

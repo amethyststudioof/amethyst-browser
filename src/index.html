@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self'; connect-src 'self' https: http:;">
+  <title>Аметист</title>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- ======================= БОКОВАЯ ПАНЕЛЬ ======================= -->
+    <div id="sidebar-wrap">
+      <aside id="sidebar" aria-label="Панель вкладок">
+        <div class="sidebar-head drag-region">
+          <button id="brand-btn" class="brand-btn no-drag" title="Домой">
+            <img src="assets/logo-crystal.png" class="brand-logo" alt="Аметист">
+            <span class="brand hide-collapsed">Аметист</span>
+          </button>
+          <button id="sidebar-collapse-btn" class="icon-btn hide-collapsed no-drag" title="Компактный режим (Ctrl+B)"></button>
+        </div>
+
+        <div class="workspace-row">
+          <button id="workspace-btn" class="workspace-btn" title="Рабочие пространства">
+            <span id="workspace-icon" class="workspace-icon"></span>
+            <span id="workspace-name" class="workspace-name hide-collapsed">Личное</span>
+            <span id="workspace-chevron" class="workspace-chevron hide-collapsed"></span>
+          </button>
+          <button id="new-tab-quick" class="icon-btn quick-add-btn hide-collapsed" title="Новая вкладка (Ctrl+T)"></button>
+        </div>
+
+        <div id="sidebar-scroll" class="sidebar-scroll">
+          <div id="pinned-section"></div>
+          <div id="tabs-list" class="tabs-list" role="tablist" aria-label="Вкладки"></div>
+          <button id="new-tab-btn" class="new-tab-btn" title="Новая вкладка (Ctrl+T)">
+            <span class="newtab-plus"></span>
+            <span class="hide-collapsed">Новая вкладка</span>
+          </button>
+        </div>
+
+        <div class="sidebar-footer">
+          <button class="icon-btn" data-panel="bookmarks" title="Закладки (Ctrl+Shift+O)"></button>
+          <button class="icon-btn" data-panel="history" title="История (Ctrl+H)"></button>
+          <button class="icon-btn" data-panel="downloads" title="Загрузки (Ctrl+J)"></button>
+          <div class="flex-1"></div>
+          <button id="open-settings" class="icon-btn" title="Настройки (Ctrl+,)"></button>
+        </div>
+      </aside>
+      <div id="sidebar-resizer" title="Потяните, чтобы изменить ширину панели"></div>
+    </div>
+
+    <!-- ======================= ОСНОВНАЯ ОБЛАСТЬ ======================= -->
+    <div id="main">
+      <header id="toolbar">
+        <div id="nav-group">
+          <button id="btn-back" class="nav-btn" title="Назад (Alt+←)" disabled></button>
+          <button id="btn-forward" class="nav-btn" title="Вперёд (Alt+→)" disabled></button>
+          <button id="btn-reload" class="nav-btn" title="Обновить (Ctrl+R)"></button>
+        </div>
+
+        <div id="omnibox-wrap">
+          <div id="omnibox">
+            <span id="omnibox-icon"></span>
+            <input id="omnibox-input" type="text" spellcheck="false" autocomplete="off" placeholder="Поиск или адрес сайта" aria-label="Адресная строка">
+            <span id="zoom-badge" class="hidden"></span>
+            <button id="omnibox-bookmark" title="Добавить в закладки (Ctrl+D)"></button>
+          </div>
+          <div id="omnibox-suggestions" class="hidden"></div>
+        </div>
+
+        <div id="toolbar-right">
+          <button id="menu-btn" class="icon-btn" title="Меню браузера"></button>
+          <div id="win-controls">
+            <button id="win-min" class="win-btn" title="Свернуть"></button>
+            <button id="win-max" class="win-btn" title="Развернуть"></button>
+            <button id="win-close" class="win-btn close" title="Закрыть"></button>
+          </div>
+        </div>
+      </header>
+
+      <div id="stage">
+        <div id="webviews"></div>
+        <section id="newtab-view" class="view" aria-label="Новая вкладка"></section>
+        <div id="error-view" class="view"></div>
+        <div id="loadbar"></div>
+      </div>
+
+      <div id="findbar" class="findbar hidden">
+        <input id="find-input" type="text" placeholder="Найти на странице" spellcheck="false" autocomplete="off">
+        <span id="find-count">0/0</span>
+        <button id="find-prev" class="icon-btn sm" title="Предыдущее (Shift+Enter)"></button>
+        <button id="find-next" class="icon-btn sm" title="Следующее (Enter)"></button>
+        <button id="find-close" class="icon-btn sm" title="Закрыть (Esc)"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= ПАНЕЛЬ (закладки/история/загрузки) ======================= -->
+  <div id="drawer-backdrop" class="hidden"></div>
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <header class="drawer-head">
+      <h2 id="drawer-title"></h2>
+      <div class="drawer-head-actions">
+        <button id="drawer-action" class="icon-btn sm hidden"></button>
+        <button id="drawer-close" class="icon-btn sm" title="Закрыть"></button>
+      </div>
+    </header>
+    <div id="drawer-body" class="drawer-body"></div>
+  </aside>
+
+  <!-- ======================= НАСТРОЙКИ ======================= -->
+  <div id="settings-overlay" class="overlay hidden" aria-hidden="true">
+    <div class="settings-modal" role="dialog" aria-modal="true" aria-label="Настройки">
+      <header class="settings-head">
+        <div class="settings-title">
+          <img src="assets/logo-crystal.png" alt="" class="settings-logo">
+          <div>
+            <h2>Настройки</h2>
+            <p>Настройте Аметист под себя — изменения применяются сразу</p>
+          </div>
+        </div>
+        <button id="settings-close" class="icon-btn" title="Закрыть (Esc)"></button>
+      </header>
+      <div class="settings-body">
+        <nav id="settings-nav" class="settings-nav" aria-label="Разделы настроек"></nav>
+        <main id="settings-content" class="settings-content"></main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= ДИАЛОГИ / МЕНЮ / УВЕДОМЛЕНИЯ ======================= -->
+  <div id="dialog-root"></div>
+  <div id="context-menu" role="menu"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <style id="custom-css"></style>
+
+  <script src="js/store.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/dialog.js"></script>
+  <script src="js/newtab.js"></script>
+  <script src="js/panels.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
